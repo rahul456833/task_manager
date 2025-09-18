@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Task Manager</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+    <h1>Task Manager</h1>
+
+    <!-- Add Task Form -->
+    <form action="/add" method="POST">
+        <input type="text" name="title" placeholder="Enter task" required>
+        <button type="submit">Add Task</button>
+    </form>
+
+    <!-- Task List -->
+    <ul>
+        {% for task in tasks %}
+            <li>
+                {% if task.status == 'done' %}
+                    <s>{{ task.title }}</s>
+                {% else %}
+                    {{ task.title }}
+                    <a href="/done/{{ task.id }}">Mark Done</a>
+                {% endif %}
+
+                <!-- Edit and Delete links -->
+                <a href="/edit/{{ task.id }}">Edit</a>
+                <a href="/delete/{{ task.id }}" onclick="return confirm('Are you sure?')">Delete</a>
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
